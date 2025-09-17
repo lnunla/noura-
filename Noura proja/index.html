@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>التوعية بالهندسة الاجتماعية</title>
+
+  <!-- خط عربي واضح وجميل -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page-bg: #D3C3CD;
+      --text-main: #0E382C;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: var(--page-bg);
+      color: var(--text-main);
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+
+    nav ul{
+      list-style: none; padding: 0; margin: 0;
+      display: flex; gap: 12px;
+    }
+
+    nav a{
+      text-decoration: none; font-weight: 700;
+      color: var(--text-main);
+      padding: 6px 10px; border-radius: 10px;
+      background: rgba(255,255,255,.4);
+    }
+    nav a:hover{ background: rgba(255,255,255,.7); }
+
+    main{ max-width: 1200px; margin: 0 auto; }
+
+    h1{ margin: 0 0 8px; font-size: clamp(1.4rem, 2.5vw, 2rem); }
+    h2{ margin: 24px 0 8px; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+
+    p{ margin: 0 0 8px; }
+
+    .tips{
+      background: rgba(255,255,255,.5);
+      border-radius: 14px; padding: 12px 16px; margin-top: 8px;
+    }
+    .tips ul{ margin: 8px 0 0 0; }
+
+
+
+    
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;         
+  flex-wrap: wrap;   
+  margin-top: 50px; 
+}
+
+
+    /* From Uiverse.io by durvish2010 */
+    .card {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background-color: #f2f2f2;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1000px;
+      box-shadow: 0 0 0 5px #ffffff80;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .card__img {
+       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 100; /* شفافية الصورة */
+      pointer-events: none;
+    }
+
+    .card svg {
+      width: 48px;
+      fill: var(--text-main);
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: block;
+      margin: 0 auto;
+      z-index: 3;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+    }
+
+    .card__content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      background-color: rgba(242,242,242,0.55);
+      transform: rotateX(-90deg);
+      transform-origin: bottom;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 4;
+      backdrop-filter: blur(2px);
+    }
+
+    .card:hover .card__content {
+      transform: rotateX(0deg); 
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text-main);
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .card:hover svg { transform: scale(0); }
+
+    .actions{
+      margin-top: 20px;
+      justify-content: center;
+      display:flex; flex-wrap: wrap; gap: 10px; align-items:center;
+    }
+    .btn{
+      border: none; cursor: pointer;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--text-main); color: #fff; font-size: 0.95rem;
+    }
+    .btn:hover{ opacity:.9; }
+
+    form.report{
+      display:flex; gap: 8px; flex-wrap: wrap; align-items:center;
+      background: rgba(255,255,255,.55);
+      padding: 10px; border-radius: 12px;
+    }
+    .report input[type="text"]{
+      flex: 1 1 240px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid #c9c9c9;
+      font-family: inherit;
+    }
+    footer {
+  margin-top: 28px;
+  font-size: .9rem;
+  opacity: .9;
+  text-align: center;   /* يخلي كل النص بالنص */
+}
+/* ===== Feedback Form (متناسق مع ألوان الصفحة) ===== */
+.form-card {
+  width: 100%;
+  max-width: 720px;
+  margin: 24px auto 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 16px rgba(14,56,44,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-card label {
+  font-weight: 700;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-card input[type="email"],
+.form-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9c9c9;
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+}
+
+.form-card input[type="email"]:focus,
+.form-card textarea:focus {
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 3px rgba(14,56,44,0.12);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+    footer{ margin-top: 28px; font-size: .9rem; opacity:.9; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>الهندسة الاجتماعية</h1>
+    <nav aria-label="روابط مساعدة">
+      <ul>
+        <li><a href="#cards">البطاقات</a></li>
+        <li><a href="#report">روابط قد تهمك</a></li>
+        <li><a href="#about">عن الصفحة</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2 id="about">لماذا هذه الصفحة؟</h2>
+      <p>تم إنشاء هذه الصفحة بهدف توعية الأفراد بمخاطر الهندسة الاجتماعية، كونها من أكثر الأساليب شيوعًا في تنفيذ الهجمات السيبرانية. وتركّز الصفحة على تعزيز الوعي الأمني، وتوضيح أبرز طرق الاستغلال المستخدمة، إضافة إلى تقديم إرشادات عملية لحماية المعلومات والأنظمة.</p>
+      <div class="tips">
+        <strong>من خلال هذه الصفحة نسعى إلى:</strong>
+        <ul>
+          <li>رفع مستوى الوعي حول أساليب المهاجمين في استغلال الثقة.</li>
+          <li>تقديم إرشادات وقائية لحماية البيانات.</li>
+          <li>بناء ثقافة أمنية تجعل العامل البشري عنصر حماية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cards" class="cards" aria-label="بطاقات توعوية">
+      
+    
+       <!-- بطاقة 1 -->
+  <!-- بطاقة 1 -->
+<div class="card">
+  <img class="card__img" src="./img/card1.png" alt="card1">
+  <svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z" /></svg>
+  <div class="card__content">
+    <h3 class="card__title">التلاعب النفسي:</h3>
+    <p class="card__description">المهاجم ما يحتاج كود ولا فيروسات، بس يعرف يستغل الثقة، الفضول، أو الخوف اللي عند الضحية.</p>
+  </div>
+</div>
+
+<!-- بطاقة 2 -->
+<div class="card">
+  <img class="card__img" src="./img/card2.png" alt="card2">
+  <svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z" /></svg>
+  <div class="card__content">
+    <h3 class="card__title">الهجمات الشائعة:</h3>
+    <p class="card__description"> زي التصيد الاحتيالي (Phishing) بالإيميلات المزيفة، أو الرسائل النصية اللي تطلب منك تدخل بياناتك البنكية، أو حتى مكالمة يتظاهر فيها المهاجم إنه موظف دعم فني.</p>
+  </div>
+</div>
+
+<!-- بطاقة 3 -->
+<div class="card">
+  <img class="card__img" src="./img/card3.png" alt="card3">
+  <svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z" /></svg>
+  <div class="card__content">
+    <h3 class="card__title">جمع المعلومات (Pretexting):</h3>
+    <p class="card__description"> أحيانًا يبدأون بجمع تفاصيل صغيرة من شبكات التواصل أو الإنترنت، ثم يستخدمونها كغطاء يخلي كذبتهم مقنعة أكثر.</p>
+  </div>
+</div>
+
+<!-- بطاقة 4 -->
+<div class="card">
+  <img class="card__img" src="./img/card4.png" alt="card4">
+  <svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z" /></svg>
+  <div class="card__content">
+    <h3 class="card__title">الهدف الأساسي:</h3>
+    <p class="card__description">ليس فقط سرقة كلمات مرور، بل ممكن يوصل لابتزاز، سرقة أموال، أو وصول لأنظمة حساسة داخل الشركات.</p>
+  </div>
+</div>
+
+<!-- بطاقة 5 -->
+<div class="card">
+  <img class="card__img" src="./img/card5.png" alt="card5">
+  <svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z" /></svg>
+  <div class="card__content">
+    <h3 class="card__title">طرق الحماية:</h3>
+    <p class="card__description">أهم شيء هو الوعي، التأكد من هوية اللي يطلب منك معلومة، الحذر من الروابط والملفات المشبوهة، والتدريب المستمر على كشف أساليب الخداع.</p>
+  </div>
+</div>
+
+    <section id="feedback" class="actions" aria-label="مشاركة رأيك">
+  <h2 style="margin-bottom:10px; text-align:center;">
+    ✨ شاركنا رأيك: سواء كان انتقاد أو كلمة جميلة ✨
+  </h2>
+
+  <form
+    action="https://formspree.io/f/xvgbjweo"
+    method="POST"
+    class="form-card"
+  >
+    <div class="form-grid">
+      <div class="full">
+        <label for="message"></label>
+        <textarea id="message" name="message" placeholder="اكتب هنا ما تحب قوله..." rows="5" required></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">إرسال</button>
+    </div>
+  </form>
+</section>
+
+    <!-- فوتر حقوق الملكية الفكرية -->
+  <footer class="site-copyright" role="contentinfo" aria-label="حقوق الملكية">
+    <p>جميع حقوق الملكية الفكرية الخاصة بهذا المشروع محفوظة للباحثة/الطالبة <span class="owner">[نورة سعيد الشهراني]</span>.</p>
+    <p class="note">يُمنع نسخ أو إعادة نشر أو استخدام أي جزء من هذا المشروع بأي وسيلة، سواءً ورقية أو إلكترونية، إلا بعد الحصول على إذن كتابي مسبق من صاحبة الحق. أي انتهاك لهذا الحق يُعد مخالفة صريحة لأنظمة حقوق المؤلف والملكية الفكرية المعمول بها في المملكة العربية السعودية، ويُعرّض مرتكبه للمساءلة القانونية.</p>
+  </footer>
+</body>
+</html>
